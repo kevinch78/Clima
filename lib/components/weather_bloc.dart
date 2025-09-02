@@ -7,12 +7,12 @@ class WeatherBloc {
   Stream<Map<String, dynamic>> get stream => _controller.stream;
 
   final WeatherService _service = WeatherService();
-  String _defaultCity = "Pasto";
+  String _defaultCity = "Bogotá";
 
   WeatherBloc() {
     fetchWeather(_defaultCity);
 
-    Timer.periodic(Duration(seconds: 1), (timer) {
+    Timer.periodic(Duration(seconds: 30), (timer) {
       fetchWeather(_defaultCity);
     });
   }

@@ -13,7 +13,6 @@ class NotificationScreen extends StatefulWidget {
 }
 
 class _NotificationScreenState extends State<NotificationScreen> {
-  // Crear una instancia del servicio
   final NotificationService _notificationService = NotificationService();
   int _counter = 0;
 
@@ -21,17 +20,15 @@ class _NotificationScreenState extends State<NotificationScreen> {
   void initState() {
     super.initState();
 
-    // Simular la llegada de notificaciones cada 3 segundos
-    Timer.periodic(Duration(seconds: 3), (timer) {
+    Timer.periodic(Duration(seconds: 60), (timer) {
       _counter++;
       _notificationService
-          .addNotification(_counter); // Emitir nueva notificación
+          .addNotification(_counter); 
     });
   }
 
   @override
   void dispose() {
-    // Cerrar el servicio cuando el widget se elimina
     _notificationService.dispose();
     super.dispose();
   }
@@ -42,7 +39,6 @@ class _NotificationScreenState extends State<NotificationScreen> {
       appBar: AppBar(
         title: Text('Notificaciones en tiempo real'),
         actions: [
-          // Widget 1: Contador de notificaciones en la barra de navegación
           NotificationBadge(notificationService: _notificationService),
         ],
       ),
@@ -54,7 +50,6 @@ class _NotificationScreenState extends State<NotificationScreen> {
               'Notificaciones recibidas:',
               style: TextStyle(fontSize: 20),
             ),
-            // Widget 2: Lista de notificaciones
             NotificationList(notificationService: _notificationService),
           ],
         ),
